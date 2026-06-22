@@ -73,24 +73,48 @@
       const notification = document.getElementById('notification');
 
       // Handle Login Form Submission
-      loginForm.addEventListener('submit', async (e) => {
-         e.preventDefault(); // Prevent default form submission
+      // Handle Login Form Submission
+loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault(); // Prevent default form submission
 
-         const formData = new FormData(loginForm);
-         const data = Object.fromEntries(formData.entries());
+    const formData = new FormData(loginForm);
+    const data = Object.fromEntries(formData.entries());
 
-         try {
-            const response = await fetch('http://127.0.0.1:5000/api/auth/login', {
-               method: 'POST',
-               headers: {
-                  'Content-Type': 'application/json',
-               },
-               body: JSON.stringify(data),
-            });
-            
+    try {
+        const response = await fetch('http://127.0.0.1:5000/api/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
             const responseData = await response.json();
-            console.log(responseData);
+            const { token } = responseData; // Retrieve the token
+           // localStorage.setItem('authToken', token); // Store token in localStorage
 
+<<<<<<< HEAD
+            notification.textContent = 'Login Successful!';
+            notification.classList.add('show');
+
+            // Get redirect URL (default to Home if none is provided)
+            const redirectUrl = new URLSearchParams(window.location.search).get('redirect') || '/';
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+                window.location.href = redirectUrl; // Redirect to the intended page
+            }, 2000);
+        } else {
+            const errorData = await response.json();
+            showErrorNotification(errorData.error || 'Login failed!');
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        showErrorNotification('Something went wrong. Please try again.');
+    }
+});
+=======
             if (response.ok) {
                // Show success notification
                
@@ -116,6 +140,7 @@
             showErrorNotification('Something went wrong. Please try again.');
          }
       });
+>>>>>>> 21b4cefca145053af22d36391e4827ea0768342b
 
       // Handle Sign-Up Form Submission
       signupForm.addEventListener('submit', async (e) => {
@@ -125,7 +150,7 @@
          const data = Object.fromEntries(formData.entries());
 
          try {
-            const response = await fetch('http://127.0.0.1:5000/api/auth/signup', {
+            const response = await fetch('http://127.0.0.1:7000/api/auth/signup', {
                method: 'POST',
                headers: {
                   'Content-Type': 'application/json',

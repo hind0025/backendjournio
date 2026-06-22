@@ -1,0 +1,10 @@
+fine_tuned_model/
+# Python QA model runtime log
+gemini-ml/qa_model.log
+*.log
+
+node_modules/
+
+# Large ML weights live on HuggingFace, not GitHub
+ml/fine_tuned_model/
+.env

@@ -52,11 +52,11 @@ app.get('/chat', (req, res) => {
 
 const authRoutes = require('./routes/auth'); 
 app.use('/api/auth', authRoutes);
-app.use('/api/payments', paymentRoutes);
-app.use('/api/gemini', geminiRoutes); 
+app.use('/api/payments',  paymentRoutes);
+app.use('/api/gemini',   geminiRoutes); 
 
-app.use('/api/ratings',secure,ratingRoutes);
-const PORT = process.env.PORT || 5001;
+app.use('/api/ratings', ratingRoutes);
+const PORT = 5000 || 5001;
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
